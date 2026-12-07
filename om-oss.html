@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Om oss – KeystoneQMS</title>
+<meta name="description" content="KeystoneQMS är byggt av en medtech-vd som själv ville ha ett enklare och tydligare kvalitetsledningssystem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: personlig, rak, erfaren – grundaren berättar
+   IDEA: revisionsprotokollet – fynd, orsak, åtgärd; berättelsen läses som en avvikelse som till slut stängs
+   PICTURE: valvet med slutstenen – det som håller ihop allt
+   COLOUR and TYPE: samma som huvudsidan: vitt, bläck, karmin, preussiskt blått; Literata + Inter
+   LAYOUT: berättelse i en smal spalt, principer och lärdomar som band */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--bg2:light-dark(#f4f6f9,#161a22);--ink:light-dark(#10131a,#e8ebf0);--mut:light-dark(#4a5263,#a3abba);--line:light-dark(#dde2ea,#2a303c);--blue:light-dark(#0b4f8a,#6fa8dc);--red:light-dark(#c1121f,#ff6b6b);--card:light-dark(#ffffff,#1b2029)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:19px;line-height:1.25}
+p{margin:0}a{color:var(--blue)}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mut);max-width:62ch}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:8px;font-weight:600;text-decoration:none;background:var(--blue);color:#fff;border:2px solid var(--blue)}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-family:Literata,serif;font-weight:600;font-size:20px;color:var(--ink);text-decoration:none}
+.links{display:flex;gap:22px;margin-inline-start:auto;flex-wrap:wrap}
+.links a{color:var(--mut);text-decoration:none;font-size:15px}.links a:hover,.links a[aria-current]{color:var(--ink)}
+.nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+@media(max-width:860px){.links{display:none}.nav .btn{margin-inline-start:auto}}
+</style>
+<header class="nav"><div class="in">
+  <a class="logo" href="index.html" aria-label="KeystoneQMS, till startsidan">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 26V14a11 11 0 0 1 22 0v12h-6V14a5 5 0 0 0-10 0v12z" fill="var(--blue)"/><path d="M11.2 3.4h5.6l-1 6.2h-3.6z" fill="var(--red)"/></svg>
+    KeystoneQMS
+  </a>
+  <nav class="links" aria-label="Huvudmeny">
+    <a href="index.html#ai">AI-stöd</a><a href="index.html#funktioner">Funktioner</a><a href="index.html#priser">Priser</a><a href="om-oss.html" aria-current="page">Om oss</a>
+  </nav>
+  <a class="btn" href="https://app.keystoneqms.se/signup?plan=team">Testa gratis</a>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,60px);margin-top:14px;max-width:15ch}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent);padding:4px 10px;border-radius:99px}
+.hero .lead{margin-top:20px}
+.arch{background:var(--bg2);border-radius:16px;aspect-ratio:5/4;display:grid;place-items:center;position:relative;overflow:hidden}
+.arch svg{width:82%;height:auto}
+.arch figcaption{position:absolute;left:18px;bottom:14px;font-size:13px;color:var(--mut)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in hero">
+  <div>
+    <span class="tag">Om KeystoneQMS</span>
+    <h1>Byggt av någon som själv har kämpat med QMS:et</h1>
+    <p class="lead">KeystoneQMS började inte som en affärsidé. Det började med att jag behövde ett enklare och tydligare kvalitetsledningssystem för mitt eget medtechbolag, och inte hittade något som passade.</p>
+  </div>
+  <figure class="arch" style="margin:0">
+    <svg viewBox="0 0 400 300" role="img" aria-label="Ett stenvalv där slutstenen högst upp håller ihop stenarna">
+      <defs><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--blue)" stop-opacity=".95"/><stop offset="1" stop-color="var(--blue)" stop-opacity=".7"/></linearGradient></defs>
+      <ellipse cx="200" cy="272" rx="160" ry="10" fill="var(--ink)" opacity=".08"/>
+      <g fill="url(#st)" stroke="var(--bg2)" stroke-width="4" stroke-linejoin="round">
+        <path d="M60 270V200h56v70z"/><path d="M284 270V200h56v70z"/>
+        <path d="M60 200l4-48 54 10-2 38z"/><path d="M340 200l-4-48-54 10 2 38z"/>
+        <path d="M64 152l18-44 48 26-12 28z"/><path d="M336 152l-18-44-48 26 12 28z"/>
+        <path d="M82 108l32-34 36 38-20 22z"/><path d="M318 108l-32-34-36 38 20 22z"/>
+        <path d="M114 74l42-20 18 46-24 12z"/><path d="M286 74l-42-20-18 46 24 12z"/>
+      </g>
+      <path d="M166 48h68l-14 58h-40z" fill="var(--red)" stroke="var(--bg2)" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M172 54h56" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <figcaption>Slutstenen – den som håller valvet uppe.</figcaption>
+  </figure>
+</div></section>
+
+<style>
+.story{background:var(--bg2)}
+.cols{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.sig{position:sticky;top:96px;align-self:start}
+.mono{width:96px;height:96px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:Literata,serif;font-size:36px;font-weight:600}
+.sig b{display:block;margin-top:14px;font-size:18px}.sig span{color:var(--mut);font-size:15px}
+.text{max-width:66ch}
+.text p{margin-bottom:18px;font-size:17.5px}
+.text h3{margin:34px 0 10px;font-size:22px}
+.pull{font-family:Literata,serif;font-size:clamp(22px,2.4vw,28px);line-height:1.3;border-left:4px solid var(--red);padding:4px 0 4px 20px;margin:30px 0}
+@media(max-width:780px){.cols{grid-template-columns:minmax(0,1fr)}.sig{position:static;display:flex;gap:16px;align-items:center}.sig b{margin-top:0}}
+</style>
+<section class="band story"><div class="in cols">
+  <div class="sig"><div class="mono" aria-hidden="true">AS</div><div><b>Alex Stendahl</b><span>Grundare av KeystoneQMS</span></div></div>
+  <div class="text">
+    <p>Jag är vd för ett svenskt medtechbolag med egna medicintekniska produkter under MDR. I flera år har jag levt mitt i kvalitetsledningssystemet: förberett revisioner, skrivit om rutiner, jagat signaturer och försökt hålla ordning på vilka dokument som faktiskt gäller.</p>
+    <p>Det svåra med ett QMS är inte att bygga det. Det svåra är att hålla det uppdaterat. Dokumenten var rätt den dag de godkändes. Sedan byter folk roller, standarder ändras, rutiner skrivs om – och ingen hinner läsa allt igen. Det märks först när revisorn hittar en rutin som hänvisar till en instruktion som upphävdes för ett år sedan.</p>
+    <p class="pull">Jag ville ha ett system som säger till innan revisorn gör det.</p>
+    <h3>Det jag inte hittade</h3>
+    <p>Vi provade det mesta. De stora systemen kostade mer än hela kvalitetsavdelningen och krävde ett implementeringsprojekt innan man kunde börja. Alternativet var pärmar i SharePoint och kalkylark med datum som ingen tittade på. Inget av dem hjälpte oss med det som tog mest tid: att upptäcka, påminna och sammanställa.</p>
+    <h3>Så jag byggde det själv</h3>
+    <p>KeystoneQMS är byggt för hur ett litet eller växande medtechbolag faktiskt arbetar. Det har allt som MDR och ISO 13485 kräver, men inget som bara finns för att det ser bra ut i en offert. AI gör det tråkiga – läser igenom dokumenten, hittar motsägelser, påminner om frister och tar fram underlaget till ledningens genomgång. Människorna fattar besluten.</p>
+    <p>Jag har tidigare byggt upp och sålt ett IT-bolag efter arton år, så jag vet vad det kräver att leverera programvara som kunder förlitar sig på varje dag. Den erfarenheten och åren med regulatoriskt arbete är vad KeystoneQMS bygger på.</p>
+    <p>Vi använder systemet själva. Varje funktion har vi behövt på riktigt.</p>
+  </div>
+</div></section>
+
+<style>
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.pr div{border-top:3px solid var(--blue);padding-top:16px}
+.pr h3{margin-bottom:8px}.pr p{color:var(--mut)}
+@media(max-width:860px){.pr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in">
+  <h2>Det här tror vi på</h2>
+  <div class="pr">
+    <div><h3>Enkelt före komplett</h3><p>Hellre ett system som hela bolaget faktiskt använder än ett som kan allt och som bara kvalitetschefen förstår.</p></div>
+    <div><h3>AI kontrollerar, människor beslutar</h3><p>AI hittar och föreslår. Den ändrar aldrig era styrda dokument. Allt går också att använda helt utan AI.</p></div>
+    <div><h3>Öppna priser, ingen bindning</h3><p>Ni ser priset innan ni pratar med oss, testar allt i 30 dagar och kan säga upp när ni vill.</p></div>
+    <div><h3>Er data är er</h3><p>Egen databas per kund, drift i Sverige och export av allt när ni vill. Vi tränar inga AI-modeller på ert innehåll.</p></div>
+    <div><h3>Byggt för revisionen</h3><p>Spårbarhet, signaturer och låsta registreringar från början, och en valideringsguide för varje ny version.</p></div>
+    <div><h3>Från praktiken</h3><p>Varje funktion finns för att vi själva har saknat den inför en revision eller ett releasebeslut.</p></div>
+  </div>
+</div></section>
+
+<style>
+.learn{background:#0b2a4a;color:#e8eef6}
+:root[data-theme=dark] .learn{background:#0a1a2e}
+.learn h2{color:#fff}.learn .lead{color:#b9c8da}
+.ls{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.ls li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.ls i{font-style:normal;width:40px;height:40px;border-radius:50%;border:2px solid #6fa8dc;color:#6fa8dc;display:grid;place-items:center;font-family:Literata,serif;font-weight:600}
+.ls b{display:block;color:#fff;font-size:17px;margin-bottom:4px}.ls span{color:#b9c8da;font-size:15.5px}
+@media(max-width:780px){.ls{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band learn"><div class="in">
+  <h2>Fem saker vi har lärt oss den hårda vägen</h2>
+  <p class="lead" style="margin-top:14px">Råd som gäller oavsett vilket system ni använder.</p>
+  <ul class="ls">
+    <li><i>1</i><div><b>Skriv roller, inte namn</b><span>"Kvalitetschefen godkänner" håller i flera år. "Anna godkänner" håller tills Anna byter jobb.</span></div></li>
+    <li><i>2</i><div><b>Ge varje dokument ett datum för nästa granskning</b><span>"Vid behov" betyder i praktiken aldrig. Ett datum och en ägare gör att det faktiskt händer.</span></div></li>
+    <li><i>3</i><div><b>Sprid ledningens genomgång över året</b><span>Att ta några punkter per möte ger bättre beslut än en heldag i december med ett underlag ingen hunnit läsa.</span></div></li>
+    <li><i>4</i><div><b>Koppla koden till produkterna innan revisorn frågar</b><span>För programvara är frågan alltid hur ni vet att en ändring inte påverkar en MDR-produkt. Svaret ska finnas före releasen, inte efter.</span></div></li>
+    <li><i>5</i><div><b>Gör en hälsokontroll av hela QMS:et varje kvartal</b><span>Trasiga hänvisningar, dubbletter och försenade granskningar växer tyst. En snabb genomgång var tredje månad gör revisionen till en formalitet.</span></div></li>
+  </ul>
+</div></section>
+
+<style>
+.co{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px;margin:0;font-size:16px}
+.facts dt{color:var(--mut)}.facts dd{margin:0}
+@media(max-width:780px){.co{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in co">
+  <div>
+    <h2>Bolaget bakom</h2>
+    <p class="lead" style="margin-top:14px">KeystoneQMS utvecklas och drivs av Keystone Systems AB, ett bolag i Stone Valley Group. Vi är ett litet team, och det märks: ni pratar med dem som bygger systemet.</p>
+  </div>
+  <dl class="facts">
+    <dt>Bolag</dt><dd>Keystone Systems AB</dd>
+    <dt>Ägare</dt><dd>Stone Valley Group AB</dd>
+    <dt>Drift</dt><dd>Servrar och säkerhetskopior i Sverige</dd>
+    <dt>Kontakt</dt><dd>kontakt@keystoneqms.se</dd>
+  </dl>
+</div></section>
+
+<style>
+.end{background:var(--bg2);text-align:center}
+.end h2{max-width:22ch;margin:0 auto}
+.end .lead{margin:16px auto 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+</style>
+<section class="band end"><div class="in">
+  <h2>Prova själva, eller prata med mig först</h2>
+  <p class="lead">Starta en provperiod och importera era dokument, eller boka 30 minuter så visar jag systemet och vi kör en hälsokontroll på ett urval av era dokument.</p>
+  <div class="cta"><a class="btn" href="https://app.keystoneqms.se/signup?plan=team">Testa gratis i 30 dagar</a><a class="btn ghost" href="mailto:kontakt@keystoneqms.se?subject=Samtal%20om%20KeystoneQMS">Boka ett samtal</a></div>
+  <p style="margin-top:14px;font-size:15px;color:var(--mut)">kontakt@keystoneqms.se</p>
+</div></section>
+
+<footer><div class="in">
+  <span>KeystoneQMS är en produkt från Keystone Systems AB, ett bolag i Stone Valley Group.</span>
+  <span><a href="index.html">Startsida</a> · <a href="https://app.keystoneqms.se/villkor">Villkor</a></span>
+</div></footer>
+</body>
+</html>
