@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KeystoneQMS – eQMS för MDR</title>
 <meta name="description" content="KeystoneQMS är ett eQMS för MDR och ISO 13485. AI påminner, kontrollerar och förbereder internrevision och ledningens genomgång.">
+<link rel="canonical" href="https://keystoneqms.se/">
+<link rel="alternate" hreflang="sv" href="https://keystoneqms.se/">
+<link rel="alternate" hreflang="en" href="https://keystoneqms.com/">
+<link rel="alternate" hreflang="x-default" href="https://keystoneqms.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -38,7 +42,8 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 .links{display:flex;gap:22px;margin-inline-start:auto;flex-wrap:wrap}
 .links a{color:var(--mut);text-decoration:none;font-size:15px}.links a:hover{color:var(--ink)}
 .nav .btn{min-height:40px;padding:0 16px;font-size:15px}
-@media(max-width:860px){.links{display:none}.nav .btn{margin-inline-start:auto}}
+.lang{color:var(--mut);text-decoration:none;font-size:15px;border:1px solid var(--line);border-radius:6px;padding:5px 10px}.lang:hover{color:var(--ink)}
+@media(max-width:860px){.links{display:none}.lang{margin-inline-start:auto}}
 </style>
 <header class="nav"><div class="in">
   <a class="logo" href="#top" aria-label="KeystoneQMS, till början">
@@ -48,7 +53,8 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
   <nav class="links" aria-label="Huvudmeny">
     <a href="#ai">AI-stöd</a><a href="#funktioner">Funktioner</a><a href="#releaser">Mjukvarureleaser</a><a href="#regelverk">Regelverk</a><a href="#sakerhet">Säkerhet</a><a href="#priser">Priser</a><a href="#fragor">Frågor</a><a href="om-oss.html">Om oss</a>
   </nav>
-  <a class="btn" href="#kontakt">Boka demo</a>
+  <a class="lang" href="https://keystoneqms.com/" hreflang="en" lang="en" title="Read in English">English</a>
+  <a class="btn" href="https://app.keystoneqms.se/signup?plan=team">Testa gratis</a>
 </div></header>
 
 <style>
@@ -89,8 +95,8 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
   <span class="tag">eQMS för MDR och ISO 13485</span>
   <h1>Kvalitetsledningssystemet som håller koll åt dig</h1>
   <p class="lead">KeystoneQMS samlar dokument, processer, CAPA, risker, klagomål och releaser på ett ställe. AI påminner i tid, hittar luckorna innan revisorn gör det och förbereder internrevision och ledningens genomgång. Ni fattar besluten.</p>
-  <div class="cta"><a class="btn" href="#kontakt">Boka en demo</a><a class="btn ghost" href="#priser">Se priserna</a></div>
-  <p style="margin-top:12px;font-size:14px;color:var(--mut)">Provperioden på 30 dagar öppnar snart. Anmäl intresse så hör vi av oss först till dig.</p>
+  <div class="cta"><a class="btn" href="https://app.keystoneqms.se/signup?plan=team">Testa gratis i 30 dagar</a><a class="btn ghost" href="#priser">Se priserna</a></div>
+  <p style="margin-top:12px;font-size:14px;color:var(--mut)">Kom igång direkt med exempeldata från ett påhittat medtechbolag, eller med era egna dokument. Ingen bindning.</p>
 
   <div class="app" role="img" aria-label="Exempelvy av KeystoneQMS med uppgifter i Mitt arbete och resultatet av en QMS-hälsokontroll">
     <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>&nbsp;medtech.keystoneqms.se</span><span>Agerar som: QA/RA-ansvarig</span></div>
@@ -320,7 +326,7 @@ details p{padding:0 0 18px;color:var(--mut)}
   <h2>Vanliga frågor</h2>
   <div style="margin-top:24px">
     <details><summary>Vem räknas?</summary><p>Alla aktiva personer i organisationen, oavsett roll och behörighet. Revisorer med tidsbegränsad läsrätt, externa konsulter under en begränsad period och personer som har slutat räknas inte.</p></details>
-    <details><summary>Vad ingår i provperioden?</summary><p>Allt, även AI-stödet och importen av era befintliga dokument. AI under provperioden har ett eget tak som räcker för att importera, köra en djupkontroll och prova assistenten. Väljer ni att fortsätta ligger allt kvar.</p></details>
+    <details><summary>Vad ingår i provperioden?</summary><p>Allt, även AI-stödet och importen av era befintliga dokument. Vill ni se systemet i full drift först kan ni fylla det med exempeldata från ett påhittat medtechbolag och rensa när ni vill. AI under provperioden har ett eget tak som räcker för att importera, köra en djupkontroll och prova assistenten. Väljer ni att fortsätta ligger allt kvar.</p></details>
     <details><summary>Måste vi använda AI?</summary><p>Nej. Alla grundfunktioner och snabbkontrollen fungerar utan AI. AI är ett stöd för djupkontroller, sammanställningar och förslag, och kan stängas av per kund.</p></details>
     <details><summary>Skriver AI om våra dokument?</summary><p>Nej. AI pekar ut vad som behöver ändras och kan ge en färdig prompt, men själva ändringen gör ni. Det nya utkastet granskas och signeras enligt er vanliga dokumentstyrning.</p></details>
     <details><summary>Kan vi flytta in vårt befintliga QMS?</summary><p>Ja. Dokument importeras i bulk från Word och PDF med nummer och versioner. Rollbeskrivningar kan också importeras. Systemet genererar inte roller åt er.</p></details>
@@ -336,18 +342,53 @@ details p{padding:0 0 18px;color:var(--mut)}
 .end .lead{margin:16px auto 0}
 .end .cta{justify-content:center}
 .addr{margin-top:14px;font-size:15px;color:var(--mut)}
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start;text-align:start}
+.contact h2{max-width:none;margin:0}
+.contact .lead{margin:14px 0 0}
+.contact .cta{justify-content:flex-start}
+.try{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:28px}
+.try h3{margin-bottom:8px}.try p{color:var(--mut);font-size:15px}
+form.cf{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.cf label{display:block;font-size:14px;color:var(--mut)}
+.cf label span{display:block;margin-bottom:4px}
+.cf .full{grid-column:1/-1}
+.cf input,.cf select,.cf textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+.cf textarea{min-height:130px;resize:vertical}
+.cf input:focus,.cf select:focus,.cf textarea:focus{outline:3px solid color-mix(in srgb,var(--blue) 30%,transparent);border-color:var(--blue)}
+.cf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cf button{font:inherit;font-weight:600;min-height:46px;border:0;border-radius:8px;background:var(--blue);color:#fff;cursor:pointer;padding:0 22px;justify-self:start}
+.cf button[disabled]{opacity:.6;cursor:wait}
+.cf .msg{grid-column:1/-1;font-size:15px;min-height:1em;margin:0}
+.cf .msg.err{color:var(--red)}
+.cf .done{grid-column:1/-1;text-align:center;padding:24px 8px}
+.cf .done h3{margin-bottom:8px}
+@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form.cf{grid-template-columns:minmax(0,1fr)}}
 footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 </style>
-<section class="band end" id="kontakt"><div class="in">
-  <h2>Se ert eget QMS i KeystoneQMS</h2>
-  <p class="lead">Boka 30 minuter så visar vi systemet och kör en hälsokontroll på ett urval av era dokument.</p>
-  <div class="cta"><a class="btn" href="mailto:kontakt@keystoneqms.se?subject=Demo%20av%20KeystoneQMS">Boka en demo</a><a class="btn ghost" href="mailto:kontakt@keystoneqms.se?subject=Intresse%20f%C3%B6r%20provperiod">Anmäl intresse för provperiod</a></div>
-  <p class="addr">kontakt@keystoneqms.se</p>
+<section class="band end" id="kontakt"><div class="in contact">
+  <div>
+    <h2>Prova själva – eller fråga oss</h2>
+    <p class="lead">Det snabbaste sättet att se om KeystoneQMS passar er är att använda det. Starta en provperiod, fyll systemet med exempeldata eller era egna dokument och kör en hälsokontroll.</p>
+    <div class="try"><h3>30 dagar gratis</h3><p>Hela systemet med AI. Ni loggar in med ert Microsoft-konto. Ingen bindning – väljer ni ingen nivå efteråt går allt att läsa och exportera.</p>
+      <div class="cta"><a class="btn" href="https://app.keystoneqms.se/signup?plan=team">Starta provperioden</a></div></div>
+  </div>
+  <form class="cf" id="cf" novalidate>
+      <label><span>Namn</span><input name="name" required autocomplete="name"></label>
+      <label><span>Bolag</span><input name="company" autocomplete="organization"></label>
+      <label><span>E-post</span><input name="email" type="email" required autocomplete="email"></label>
+      <label><span>Telefon (valfritt)</span><input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="full"><span>Vad gäller det?</span><select name="topic"><option value="question">Fråga om systemet</option><option value="trial">Provperiod</option><option value="enterprise">Enterprise eller offert</option><option value="partner">Samarbete</option><option value="other">Övrigt</option></select></label>
+      <label class="full"><span>Meddelande</span><textarea name="message" required></textarea></label>
+      <label class="hp" aria-hidden="true">Webbplats<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button type="submit" id="cfgo">Skicka</button>
+      <p class="msg" id="cfmsg" role="status"></p>
+    </form>
 </div></section>
 
 <footer><div class="in">
-  <span>KeystoneQMS är en produkt från Keystone Systems AB, ett bolag i Stone Valley Group. <a href="om-oss.html">Om oss</a> · <a href="https://app.keystoneqms.se/villkor">Villkor</a></span>
+  <span>KeystoneQMS är en produkt från CRN Norden AB, ett bolag i Stone Valley Group. <a href="om-oss.html">Om oss</a> · <a href="https://app.keystoneqms.se/villkor">Villkor</a></span>
   <span>Systemet är ett stöd i kvalitetsarbetet och ersätter inte regulatorisk rådgivning.</span>
 </div></footer>
 
@@ -368,16 +409,16 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
     ['GDPR-register', 'Registerförteckning per system, med leverantörens uppgifter hämtade från leverantörsregistret.']
   ];
   const plans = [
-    { n: 'Start', f: 'För bolaget som bygger sitt första QMS eller lämnar Word och SharePoint.', p: '4 900', u: 25, prod: '2 MDR-produkter', ai: 'AI-stöd för löpande arbete' },
-    { n: 'Team', f: 'För bolaget med flera produkter, egen utveckling och regelbundna releaser.', p: '11 900', u: 100, prod: '10 MDR-produkter', ai: 'Utökat AI-stöd', hl: true },
-    { n: 'Scale', f: 'För bolag som växer över flera team, produktlinjer och marknader.', p: '22 900', u: 300, prod: 'Obegränsat antal produkter', ai: 'Utökat AI-stöd' },
+    { n: 'Start', f: 'För bolaget som bygger sitt första QMS eller lämnar Word och SharePoint.', p: '2 400', u: 25, prod: '2 MDR-produkter', ai: 'AI-stöd för löpande arbete' },
+    { n: 'Team', f: 'För bolaget med flera produkter, egen utveckling och regelbundna releaser.', p: '6 900', u: 100, prod: '10 MDR-produkter', ai: 'Utökat AI-stöd', hl: true },
+    { n: 'Scale', f: 'För bolag som växer över flera team, produktlinjer och marknader.', p: '12 200', u: 300, prod: 'Obegränsat antal produkter', ai: 'Utökat AI-stöd' },
     { n: 'Enterprise', f: 'För koncerner och bolag med särskilda krav på drift, avtal eller AI.', p: '', u: 0, prod: 'Egen server eller egen AI-nyckel', ai: 'Avtal och SLA efter behov' }
   ];
   document.getElementById('plans').innerHTML = plans.map(x => `<div class="plan${x.hl ? ' hl' : ''}">
     ${x.hl ? '<span class="pop">Vanligast</span>' : ''}<h3>${x.n}</h3><p class="for">${x.f}</p>
     <p class="price">${x.p ? x.p + ' kr <small>/ månad</small>' : 'Offert'}</p>
     <ul><li><b>${x.u ? 'Upp till ' + x.u : 'Fler än 300'}</b> personer i organisationen</li><li>Alla funktioner och moduler</li><li>${x.prod}</li><li>${x.ai}</li></ul>
-    ${x.p ? '<a class="btn" href="mailto:kontakt@keystoneqms.se?subject=Intresse%20f%C3%B6r%20KeystoneQMS%20' + x.n + '">Anmäl intresse</a>' : '<a class="btn ghost" href="#kontakt">Kontakta oss</a>'}
+    ${x.p ? '<a class="btn" href="https://app.keystoneqms.se/signup?plan=' + x.n.toLowerCase() + '">Starta provperiod</a>' : '<a class="btn ghost" href="#kontakt">Kontakta oss</a>'}
   </div>`).join('');
 
   document.getElementById('mods').innerHTML = mods.map(([t, d]) => `<div class="mod"><h3>${t}</h3><p>${d}</p></div>`).join('');
@@ -385,6 +426,26 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
   const base = [['MDR', '(EU) 2017/745'], ['ISO 13485', 'kvalitetsledning'], ['ISO 14971', 'riskhantering'], ['IEC 62304', 'programvara'], ['ISO 9001', 'kvalitetsledning']];
   const opt = [['IEC 62366-1', 'användbarhet'], ['IEC 82304-1', 'hälsoprogramvara'], ['IEC 81001-5-1', 'cybersäkerhet'], ['ISO/IEC 27001', 'informationssäkerhet']];
   const chip = (cls) => ([n, d]) => `<span class="chip ${cls}"><b>${n}</b> · ${d}</span>`;
+
+  // Kontaktformuläret skickas till KeystoneQMS, som vidarebefordrar det. Ingen e-postadress finns på sidan.
+  const cf = document.getElementById('cf');
+  if (cf) {
+    const t0 = Date.now();
+    cf.addEventListener('submit', async e => {
+      e.preventDefault();
+      const msg = document.getElementById('cfmsg'), go = document.getElementById('cfgo');
+      const body = Object.fromEntries(new FormData(cf).entries());
+      if (!body.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email.trim()) || body.message.trim().length < 5) { msg.className = 'msg err'; msg.textContent = 'Fyll i namn, en giltig e-postadress och ett meddelande.'; return; }
+      Object.assign(body, { t: t0, lang: 'sv', page: location.pathname });
+      msg.className = 'msg'; msg.textContent = ''; go.disabled = true; go.textContent = 'Skickar…';
+      try {
+        const r = await fetch('https://app.keystoneqms.se/contact/api', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || 'Något gick fel. Försök igen.');
+        cf.innerHTML = '<div class="done"><h3>Tack för ditt meddelande!</h3><p>Vi återkommer så snart vi kan, oftast inom en arbetsdag.</p></div>';
+      } catch (x) { msg.className = 'msg err'; msg.textContent = x.message && x.message !== 'Failed to fetch' ? x.message : 'Meddelandet kunde inte skickas. Försök igen om en stund.'; go.disabled = false; go.textContent = 'Skicka'; }
+    });
+  }
   document.getElementById('base').innerHTML = base.map(chip('base')).join('');
   document.getElementById('opt').innerHTML = opt.map(chip('')).join('');
 }

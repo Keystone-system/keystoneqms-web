@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeystoneQMS – eQMS for MDR</title>
+<meta name="description" content="KeystoneQMS is an eQMS for MDR and ISO 13485. AI reminds, checks and prepares internal audits and management review.">
+<link rel="canonical" href="https://keystoneqms.com/">
+<link rel="alternate" hreflang="sv" href="https://keystoneqms.se/">
+<link rel="alternate" hreflang="en" href="https://keystoneqms.com/">
+<link rel="alternate" hreflang="x-default" href="https://keystoneqms.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: klinisk, saklig, trygg – som en styrd handling som är i ordning
+   IDEA: det styrda dokumentet – dokumentnummer, revisionsblock, signaturtabell, stämpel
+   PICTURE: en levande vy ur systemet – Mitt arbete och hälsokontrollen
+   COLOUR and TYPE: vitt, bläck #10131a, karmin #c1121f som varning, preussiskt blått #0b4f8a som bärare; Literata + Inter
+   LAYOUT: rubrik ovanför stor produktvy, sedan band som läses som avsnitt i en kvalitetsmanual */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--bg2:light-dark(#f4f6f9,#161a22);--ink:light-dark(#10131a,#e8ebf0);--mut:light-dark(#4a5263,#a3abba);--line:light-dark(#dde2ea,#2a303c);--blue:light-dark(#0b4f8a,#6fa8dc);--blue-d:light-dark(#083a66,#9cc4ea);--red:light-dark(#c1121f,#ff6b6b);--card:light-dark(#ffffff,#1b2029);--ok:light-dark(#1d6b3f,#6fcf97)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:19px;line-height:1.25}
+p{margin:0}a{color:var(--blue)}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mut);max-width:62ch}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:8px;font-weight:600;text-decoration:none;background:var(--blue);color:#fff;border:2px solid var(--blue)}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-family:Literata,serif;font-weight:600;font-size:20px;color:var(--ink);text-decoration:none}
+.links{display:flex;gap:22px;margin-inline-start:auto;flex-wrap:wrap}
+.links a{color:var(--mut);text-decoration:none;font-size:15px}.links a:hover{color:var(--ink)}
+.nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+.lang{color:var(--mut);text-decoration:none;font-size:15px;border:1px solid var(--line);border-radius:6px;padding:5px 10px}.lang:hover{color:var(--ink)}
+@media(max-width:860px){.links{display:none}.lang{margin-inline-start:auto}}
+</style>
+<header class="nav"><div class="in">
+  <a class="logo" href="#top" aria-label="KeystoneQMS, back to top">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 26V14a11 11 0 0 1 22 0v12h-6V14a5 5 0 0 0-10 0v12z" fill="var(--blue)"/><path d="M11.2 3.4h5.6l-1 6.2h-3.6z" fill="var(--red)"/></svg>
+    KeystoneQMS
+  </a>
+  <nav class="links" aria-label="Main menu">
+    <a href="#ai">AI</a><a href="#funktioner">Features</a><a href="#releaser">Software releases</a><a href="#regelverk">Standards</a><a href="#sakerhet">Security</a><a href="#priser">Pricing</a><a href="#fragor">FAQ</a><a href="about.html">About</a>
+  </nav>
+  <a class="lang" href="https://keystoneqms.se/" hreflang="sv" lang="sv" title="Läs på svenska">Svenska</a>
+  <a class="btn" href="https://app.keystoneqms.se/signup?plan=team">Try it free</a>
+</div></header>
+
+<style>
+.hero{padding-bottom:0;background:linear-gradient(var(--bg) 62%,var(--bg2) 62%)}
+.hero h1{font-size:clamp(36px,5.2vw,64px);max-width:16ch;margin-top:14px}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent);padding:4px 10px;border-radius:99px}
+.hero .lead{margin-top:20px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.app{margin-top:clamp(36px,5vw,56px);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 60px -30px rgba(11,40,80,.35),0 2px 6px rgba(0,0,0,.06);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg2);font-size:13px;color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bar span:last-child{margin-inline-start:auto}
+.grid{display:grid;grid-template-columns:200px minmax(0,1.3fr) minmax(0,1fr)}
+.side{border-inline-end:1px solid var(--line);padding:16px 10px;font-size:14px}
+.side div{padding:7px 10px;border-radius:6px;color:var(--mut)}.side .on{background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);font-weight:600}
+.side small{display:block;padding:14px 10px 4px;font-size:12px;color:var(--mut);opacity:.8}
+.pane{padding:20px;border-inline-end:1px solid var(--line)}.pane:last-child{border:0}
+.pane h3{font-size:17px;margin-bottom:12px}
+.task{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.task b{font-weight:600;display:block}.task em{font-style:normal;color:var(--mut);font-size:13px}
+.pill{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.p-r{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+.p-b{background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue)}
+.p-g{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.ic{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.score{display:flex;align-items:baseline;gap:10px;margin:4px 0 14px}
+.score strong{font-family:Literata,serif;font-size:44px;line-height:1}
+.meter{display:grid;gap:8px;font-size:13px}
+.meter div{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:8px;align-items:center}
+.meter i{display:block;height:8px;border-radius:4px;background:var(--bg2);position:relative;overflow:hidden;grid-column:1/-1}
+.meter i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c,var(--blue));border-radius:4px}
+.meter span:last-of-type{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:12px;color:var(--mut);padding:8px 16px;border-top:1px solid var(--line)}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.side{display:none}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.pane{border-inline-end:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="band hero" id="top"><div class="in">
+  <span class="tag">eQMS for MDR and ISO 13485</span>
+  <h1>The quality management system that keeps track for you</h1>
+  <p class="lead">KeystoneQMS brings documents, processes, CAPA, risks, complaints and releases together in one place. AI reminds you in time, finds the gaps before the auditor does, and prepares internal audits and management review. You make the decisions.</p>
+  <div class="cta"><a class="btn" href="https://app.keystoneqms.se/signup?plan=team">Try it free for 30 days</a><a class="btn ghost" href="#priser">See pricing</a></div>
+  <p style="margin-top:12px;font-size:14px;color:var(--mut)">Get started straight away with sample data from a fictional medtech company, or with your own documents. No commitment.</p>
+
+  <div class="app" role="img" aria-label="Sample view of KeystoneQMS with tasks in My work and the result of a QMS health check">
+    <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>&nbsp;medtech.keystoneqms.se</span><span>Acting as: QA/RA Manager</span></div>
+    <div class="grid">
+      <div class="side">
+        <div class="on">My work</div><div>Documents</div><div>Processes</div>
+        <small>Follow-up</small><div>Nonconformities and CAPA</div><div>Complaints and vigilance</div><div>QMS health check</div><div>Audits</div>
+        <small>Products</small><div>Overview</div><div>Releases</div><div>Risks</div>
+      </div>
+      <div class="pane">
+        <h3>My work</h3>
+        <div class="task"><span class="ic" style="background:var(--red)">!</span><span><b>Complaint KL-2026-014: vigilance assessment</b><em>Reporting deadline for a serious incident: 10 days</em></span><span class="pill p-r">2 days left</span></div>
+        <div class="task"><span class="ic" style="background:var(--blue)">S</span><span><b>Sign SOP-012 Document control, v4</b><em>Reviewed by Quality Manager · requires MFA</em></span><span class="pill p-b">To sign</span></div>
+        <div class="task"><span class="ic" style="background:var(--blue)">R</span><span><b>Release 3.8: risk review for affected product</b><em>2 risks linked to changed parts of the code</em></span><span class="pill p-b">Open</span></div>
+        <div class="task"><span class="ic" style="background:var(--ok)">U</span><span><b>Training: new version of WI-031</b><em>Read and acknowledge</em></span><span class="pill p-g">5 min</span></div>
+      </div>
+      <div class="pane">
+        <h3>QMS health check</h3>
+        <div class="score"><strong>87</strong><span style="color:var(--mut);font-size:14px">findings in 190 documents · quick check</span></div>
+        <div class="meter">
+          <div><span>References to missing documents</span><span>58</span><i style="--w:66%;--c:var(--red)"></i></div>
+          <div><span>Overdue periodic reviews</span><span>25</span><i style="--w:29%"></i></div>
+          <div><span>Processes without an owner</span><span>8</span><i style="--w:9%"></i></div>
+          <div><span>Personal names in governing documents</span><span>5</span><i style="--w:6%"></i></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Sample view. The health check figures come from a test run on the existing QMS of a Swedish medtech company.</p>
+  </div>
+</div></section>
+
+<style>
+.prob{background:var(--bg2)}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
+.cols3 h3{margin-bottom:8px}.cols3 p{color:var(--mut)}
+.num{font-family:Literata,serif;font-size:15px;color:var(--red);font-weight:600;margin-bottom:6px;display:block}
+@media(max-width:780px){.cols3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band prob"><div class="in">
+  <h2>A QMS drifts apart between audits</h2>
+  <p class="lead" style="margin-top:14px">The documents were right when they were approved. Then people change roles, standards change and procedures are rewritten. Nobody has time to read everything again.</p>
+  <div class="cols3">
+    <div><span class="num">References</span><h3>Documents point to documents that do not exist</h3><p>A procedure refers to a withdrawn instruction or to a number that was never approved. Nobody notices until someone tries to follow it.</p></div>
+    <div><span class="num">Deadlines</span><h3>Reviews and training expire quietly</h3><p>Periodic reviews, acknowledgements, supplier evaluations and PSURs all have their dates. In a spreadsheet they stay hidden until it is too late.</p></div>
+    <div><span class="num">Inputs</span><h3>Audits and management review take weeks</h3><p>The inputs have to be gathered from CAPA, complaints, risks, audits and objectives. Every year the compilation starts from scratch.</p></div>
+  </div>
+</div></section>
+
+<style>
+.ai-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
+.feat{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--card)}
+.feat h3{margin-bottom:10px}.feat p{color:var(--mut)}
+.feat ul{margin:12px 0 0;padding-inline-start:18px;color:var(--mut);font-size:15px}
+.feat li{margin:4px 0}
+.ref{display:inline-block;margin-top:14px;font-size:13px;color:var(--blue);font-weight:500}
+.principle{margin-top:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:22px 24px;border-radius:12px;background:color-mix(in srgb,var(--blue) 8%,var(--bg));border:1px solid color-mix(in srgb,var(--blue) 25%,transparent)}
+.principle svg{flex:none}
+@media(max-width:780px){.ai-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="ai"><div class="in">
+  <h2>AI does the checking – people make the decisions</h2>
+  <p class="lead" style="margin-top:14px">The AI support is built for what takes the most time in a regulated QMS: detecting, reminding and compiling. Everything the AI finds becomes a suggestion that you accept, dismiss with a justification or turn into a nonconformity.</p>
+  <div class="ai-grid">
+    <div class="feat"><h3>QMS health check</h3><p>Goes through all documents and processes, as often as you like.</p>
+      <ul><li><b>Quick check</b> with fixed rules, without AI, in a few seconds: missing and withdrawn references, duplicates, personal names instead of roles, conflicting retention periods, missing owners and overdue reviews.</li>
+      <li><b>Deep check with AI</b> reads the content and finds contradictions, overlaps, unclear responsibilities and outdated text.</li>
+      <li>Each finding comes with a ready-made prompt for correcting the document in the AI of your choice.</li></ul>
+      <span class="ref">Saved as a locked record and PDF report</span></div>
+    <div class="feat"><h3>Internal audit</h3><p>Plan, perform and follow up audits with evidence that is already in the system. The gap analysis shows which requirements lack an effective document, per selected standard, and findings become nonconformities right away.</p><span class="ref">ISO 13485 8.2.4</span></div>
+    <div class="feat"><h3>Management review</h3><p>All 13 inputs in ISO 13485 5.6 plus PMS, vigilance, PSUR, clinical evaluation and PRRC under the MDR. The inputs for each item are pulled from the modules. Items can be spread across the year's meetings, and the system shows that all of them have been covered within a rolling twelve months. AI suggests decisions and actions per item.</p><span class="ref">ISO 13485 5.6 · MDR art. 15, 61, 83–92</span></div>
+    <div class="feat"><h3>Reminders and training</h3><p>Everyone gets their own list in My work: documents to review and sign, training to acknowledge, CAPA steps, vigilance reporting deadlines and suppliers due for re-evaluation. The training log shows who has read which version.</p><span class="ref">ISO 13485 6.2</span></div>
+  </div>
+  <div class="principle">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="none" stroke="var(--blue)" stroke-width="2"/><path d="M13 22.5l6 6 12-13" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p><b>AI never changes your controlled documents.</b> It tells you what needs to be done. You make the change, upload it as a new draft, and it is reviewed and signed as usual. The system also works entirely without AI, with rule-based checks and templates.</p>
+  </div>
+</div></section>
+
+<style>
+.funk{background:var(--bg2)}
+.mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:36px}
+.mod{background:var(--card);padding:22px}
+.mod h3{font-size:17px;margin-bottom:6px}.mod p{color:var(--mut);font-size:15px}
+@media(max-width:1000px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.mods{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band funk" id="funktioner"><div class="in">
+  <h2>Everything a medtech company needs, in one system</h2>
+  <p class="lead" style="margin-top:14px">The modules share the same documents, roles and products. A nonconformity can become a CAPA, a risk and a document change without anything being entered twice.</p>
+  <div class="mods" id="mods"></div>
+</div></section>
+
+<style>
+.rel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;position:relative}
+.steps li{counter-increment:s;position:relative;padding:0 0 22px 56px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:Literata,serif;font-weight:600;background:var(--bg);border:2px solid var(--blue);color:var(--blue)}
+.steps li::after{content:"";position:absolute;left:17px;top:38px;bottom:2px;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps li:last-child::before{background:var(--blue);color:#fff}
+.steps b{display:block;font-size:17px;margin-bottom:2px}.steps span{color:var(--mut);font-size:15px}
+@media(max-width:860px){.rel{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="releaser"><div class="in rel">
+  <div>
+    <span class="tag">For software as a medical device</span>
+    <h2 style="margin-top:14px">From pull request to release record with one signature</h2>
+    <p class="lead" style="margin-top:16px">The auditor asks how you know a change does not affect an MDR device. KeystoneQMS answers with the parts of your codebase, linked to products, documents and risks.</p>
+    <p class="lead" style="margin-top:14px">The release plan creates tasks with owners and dates, blocks the release until everything is done, and schedules the follow-ups afterwards: PMS after 30 days, new instructions for use and a check in EUDAMED.</p>
+  </div>
+  <ol class="steps">
+    <li><b>Fetch from GitHub</b><span>Pull requests, commits, changed files and test runs between two tags. No source code leaves your repository.</span></li>
+    <li><b>See which products are affected</b><span>Changed files are matched against the parts of the codebase. Unaffected MDR devices are justified in one line.</span></li>
+    <li><b>Assess significant change</b><span>Seven questions based on MDCG 2020-3 determine whether a new UDI-DI is required and whether the notified body must be informed.</span></li>
+    <li><b>Work through the checklist</b><span>Up to 14 items under IEC 62304 and the MDR, with evidence for each. Drafts of release notes, test report and SOUP list.</span></li>
+    <li><b>Release</b><span>One signature produces a record per product, locked with SHA-256, and checks that the EU declaration of conformity is valid.</span></li>
+  </ol>
+</div></section>
+
+<style>
+.regs{background:var(--bg2)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{padding:9px 14px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.chip b{font-weight:600}
+.chip.base{border-color:color-mix(in srgb,var(--blue) 45%,transparent)}
+.regcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:32px}
+.regcols h3{font-size:17px}
+@media(max-width:780px){.regcols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band regs" id="regelverk"><div class="in">
+  <h2>Choose the standards you follow</h2>
+  <p class="lead" style="margin-top:14px">The requirements are summarised in our own words and linked to your documents. The gap analysis, role check and management review show only what applies to you. If you add a standard later, AI matches your existing documents against the new requirements.</p>
+  <div class="regcols">
+    <div><h3>Core</h3><div class="chips" id="base"></div></div>
+    <div><h3>Optional</h3><div class="chips" id="opt"></div></div>
+  </div>
+  <p style="margin-top:24px;color:var(--mut);font-size:15px">Requirements adapt to the product: software, hardware, implant, sterile or with a measuring function. Requirements that do not apply are not counted as gaps, and the justification is written automatically.</p>
+</div></section>
+
+<style>
+.start .cols3 .num{color:var(--blue)}
+</style>
+<section class="band start"><div class="in">
+  <h2>Start with what you already have</h2>
+  <div class="cols3">
+    <div><span class="num">Import</span><h3>Upload your existing documents</h3><p>Word and PDF files are imported in bulk with document numbers, versions and links. Your templates and layout are kept.</p></div>
+    <div><span class="num">Check</span><h3>Run a first health check</h3><p>You see straight away which references are broken, which reviews are overdue and which processes lack an owner.</p></div>
+    <div><span class="num">Work</span><h3>Let the system remind you</h3><p>Roles, processes and responsibilities are set up once. After that, everyone gets the right task at the right time.</p></div>
+  </div>
+</div></section>
+
+<style>
+.sec{background:#0b2a4a;color:#e8eef6}
+:root[data-theme=dark] .sec{background:#0a1a2e}
+.sec h2{color:#fff}.sec .lead{color:#b9c8da}
+.secgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px}
+.secgrid h3{color:#fff;font-size:17px;margin-bottom:6px}.secgrid p{color:#b9c8da;font-size:15px}
+.secgrid div{border-top:2px solid #6fa8dc;padding-top:16px}
+@media(max-width:860px){.secgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="sakerhet"><div class="in">
+  <h2>Built for audits, validation and sensitive data</h2>
+  <p class="lead" style="margin-top:14px">Complaints can contain health data and management reviews contain trade secrets. That is why security is part of the quality system, not an add-on.</p>
+  <div class="secgrid">
+    <div><h3>A separate database per customer</h3><p>Your data is never stored in the same tables as anyone else's. Hosted in Sweden with backups in two locations.</p></div>
+    <div><h3>Sign-in with Microsoft 365</h3><p>Your own account controls access. Signing requires a fresh sign-in with MFA, in line with Part 11 and Annex 11.</p></div>
+    <div><h3>Traceability</h3><p>Records are locked with SHA-256. An audit trail on everything, with independence between author, reviewer and approver.</p></div>
+    <div><h3>Visibility by content</h3><p>Everyone sees everything except what is restricted or sensitive. Every view of sensitive content is logged.</p></div>
+    <div><h3>Control over AI</h3><p>AI only sees documents the user is allowed to see. Customers with special requirements can use their own AI key or switch AI off.</p></div>
+    <div><h3>System validation per version</h3><p>Each new version comes with release notes and test points. Your administrator works through a guide and signs the validation.</p></div>
+  </div>
+</div></section>
+
+<style>
+.founder{background:var(--bg2)}
+.fq{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(18px,3vw,36px);align-items:center}
+.fq .mono{width:72px;height:72px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:Literata,serif;font-size:28px;font-weight:600}
+.fq blockquote{margin:0;font-family:Literata,serif;font-size:clamp(20px,2.2vw,26px);line-height:1.35}
+.fq cite{display:block;font:15px/1.4 Inter,sans-serif;color:var(--mut);font-style:normal;margin-top:10px}
+@media(max-width:760px){.fq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band founder"><div class="in fq">
+  <div class="mono" aria-hidden="true">AS</div>
+  <blockquote>"I built KeystoneQMS because I needed a simpler, clearer quality system for my own medtech company. The hard part is not building a QMS – it is keeping it up to date."<cite>Alex Stendahl, founder, and CEO of a medtech company under the MDR</cite></blockquote>
+  <a class="btn ghost" href="about.html">Read the full story</a>
+</div></section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.plan{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--card);display:flex;flex-direction:column}
+.plan.hl{border:2px solid var(--blue);box-shadow:0 20px 40px -24px rgba(11,40,80,.35)}
+.plan h3{font-size:20px}
+.plan .for{color:var(--mut);font-size:14px;margin-top:4px;min-height:42px}
+.price{font-family:Literata,serif;font-size:34px;font-weight:600;margin-top:16px;white-space:nowrap}
+.price small{font-family:Inter,sans-serif;font-size:14px;font-weight:400;color:var(--mut)}
+.plan ul{list-style:none;padding:0;margin:18px 0 22px;font-size:15px;flex:1}
+.plan li{padding:7px 0;border-top:1px solid var(--line)}
+.plan li b{font-weight:600}
+.plan .btn{justify-content:center}
+.pop{align-self:flex-start;font-size:12px;font-weight:600;color:#fff;background:var(--blue);padding:3px 10px;border-radius:99px;margin-bottom:10px}
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+.terms b{display:block;color:var(--ink);margin-bottom:4px}
+@media(max-width:1060px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.plans,.terms{grid-template-columns:minmax(0,1fr)}.plan .for{min-height:0}}
+</style>
+<section class="band" id="priser"><div class="in">
+  <h2>Open pricing. Try everything for 30 days.</h2>
+  <p class="lead" style="margin-top:14px">The price is based on how many people are in your organisation. Every plan includes all features and AI support, and everyone in the system can read, acknowledge training, report nonconformities and sign according to their permissions.</p>
+  <div class="plans" id="plans"></div>
+  <div class="terms">
+    <div><b>30 days free</b>The whole system with AI. No commitment. After the trial you choose a plan, and your data stays.</div>
+    <div><b>Invoice</b>Prices are per month excluding VAT, invoiced quarterly in advance in Swedish kronor (SEK). No set-up fee.</div>
+    <div><b>Change plan any time</b>The system lets you know when you grow close to a limit. Upgrades take effect immediately, downgrades from the next period.</div>
+  </div>
+</div></section>
+
+<style>
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:600;font-size:17px;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:24px;color:var(--blue);font-weight:400}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 18px;color:var(--mut)}
+</style>
+<section class="band" id="fragor"><div class="in faq">
+  <h2>Frequently asked questions</h2>
+  <div style="margin-top:24px">
+    <details><summary>Who counts?</summary><p>All active people in the organisation, regardless of role and permissions. Auditors with time-limited read access, external consultants for a limited period and people who have left are not counted.</p></details>
+    <details><summary>What is included in the trial?</summary><p>Everything, including the AI support and the import of your existing documents. If you want to see the system in full use first, you can fill it with sample data from a fictional medtech company and clear it whenever you like. AI during the trial has its own cap, enough to import, run a deep check and try the assistant. If you choose to continue, everything stays.</p></details>
+    <details><summary>Do we have to use AI?</summary><p>No. All core features and the quick check work without AI. AI supports deep checks, compilations and suggestions, and can be switched off per customer.</p></details>
+    <details><summary>Does AI rewrite our documents?</summary><p>No. AI points out what needs to change and can provide a ready-made prompt, but you make the change yourselves. The new draft is reviewed and signed according to your usual document control.</p></details>
+    <details><summary>Can we move our existing QMS in?</summary><p>Yes. Documents are imported in bulk from Word and PDF with numbers and versions. Role descriptions can be imported too. The system does not generate roles for you.</p></details>
+    <details><summary>Does it suit us if we do not make software?</summary><p>Document control, CAPA, complaints, risks, suppliers, training, audits and management review apply to every ISO 13485 and ISO 9001 company. The release module is currently built for software.</p></details>
+    <details><summary>How is the system validated?</summary><p>One code version applies to all customers, with release notes and test points per version. Your administrator assesses the impact, runs the checks and signs. The result is saved as a locked record.</p></details>
+    <details><summary>Who owns the data?</summary><p>You do. Data can be exported, and we sign a data processing agreement with every customer.</p></details>
+  </div>
+</div></section>
+
+<style>
+.end{background:var(--bg2);text-align:center}
+.end h2{max-width:20ch;margin:0 auto}
+.end .lead{margin:16px auto 0}
+.end .cta{justify-content:center}
+.addr{margin-top:14px;font-size:15px;color:var(--mut)}
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start;text-align:start}
+.contact h2{max-width:none;margin:0}
+.contact .lead{margin:14px 0 0}
+.contact .cta{justify-content:flex-start}
+.try{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:28px}
+.try h3{margin-bottom:8px}.try p{color:var(--mut);font-size:15px}
+form.cf{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.cf label{display:block;font-size:14px;color:var(--mut)}
+.cf label span{display:block;margin-bottom:4px}
+.cf .full{grid-column:1/-1}
+.cf input,.cf select,.cf textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+.cf textarea{min-height:130px;resize:vertical}
+.cf input:focus,.cf select:focus,.cf textarea:focus{outline:3px solid color-mix(in srgb,var(--blue) 30%,transparent);border-color:var(--blue)}
+.cf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cf button{font:inherit;font-weight:600;min-height:46px;border:0;border-radius:8px;background:var(--blue);color:#fff;cursor:pointer;padding:0 22px;justify-self:start}
+.cf button[disabled]{opacity:.6;cursor:wait}
+.cf .msg{grid-column:1/-1;font-size:15px;min-height:1em;margin:0}
+.cf .msg.err{color:var(--red)}
+.cf .done{grid-column:1/-1;text-align:center;padding:24px 8px}
+.cf .done h3{margin-bottom:8px}
+@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form.cf{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+</style>
+<section class="band end" id="kontakt"><div class="in contact">
+  <div>
+    <h2>Try it yourselves – or ask us</h2>
+    <p class="lead">The quickest way to see if KeystoneQMS fits is to use it. Start a trial, fill the system with sample data or your own documents and run a health check.</p>
+    <div class="try"><h3>30 days free</h3><p>The whole system with AI. You sign in with your Microsoft account. No commitment – if you do not choose a plan afterwards, everything can still be read and exported.</p>
+      <div class="cta"><a class="btn" href="https://app.keystoneqms.se/signup?plan=team">Start the free trial</a></div></div>
+  </div>
+  <form class="cf" id="cf" novalidate>
+      <label><span>Name</span><input name="name" required autocomplete="name"></label>
+      <label><span>Company</span><input name="company" autocomplete="organization"></label>
+      <label><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+      <label><span>Phone (optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="full"><span>What is it about?</span><select name="topic"><option value="question">Question about the system</option><option value="trial">Free trial</option><option value="enterprise">Enterprise or quote</option><option value="partner">Partnership</option><option value="other">Other</option></select></label>
+      <label class="full"><span>Message</span><textarea name="message" required></textarea></label>
+      <label class="hp" aria-hidden="true">Webbplats<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button type="submit" id="cfgo">Send</button>
+      <p class="msg" id="cfmsg" role="status"></p>
+    </form>
+</div></section>
+
+<footer><div class="in">
+  <span>KeystoneQMS is a product of CRN Norden AB, a Stone Valley Group company. <a href="about.html">About</a> · <a href="https://app.keystoneqms.se/villkor" hreflang="sv">Terms (in Swedish)</a></span>
+  <span>The system supports quality work and does not replace regulatory advice.</span>
+</div></footer>
+
+<script>
+{
+  const mods = [
+    ['Document control', 'Policies, SOPs, instructions and templates with versions, review, signing and periodic review. Export to PDF and Word.'],
+    ['Records', 'Locked with SHA-256 and a retention period. Corrections are made with a new record and a justification.'],
+    ['Processes and responsibilities', 'Process map, checklists and responsibility matrix. Edited in the process, read on the role.'],
+    ['Nonconformities and CAPA', 'Action plan with evidence, and gates for effectiveness check and closure.'],
+    ['Complaints and vigilance', 'Step-by-step vigilance assessment, 2, 10 or 15-day deadlines and trend reporting.'],
+    ['Risk management', 'Risk register under ISO 14971 with heat maps, before and after controls. Import from Excel.'],
+    ['Products and classification', 'Question guide for Rule 11 based on MDCG 2019-11 with a justification per step. Classification rationale as a controlled document.'],
+    ['EU declaration of conformity', 'Generated under MDR Annex IV and flagged as outdated when its basis changes.'],
+    ['Suppliers', 'Criticality, quality agreements, certificates and re-evaluation under ISO 13485 7.4.'],
+    ['Training', 'Read and acknowledge per version, with a log per person and reminders when something expires.'],
+    ['Roles', 'Role descriptions with versions and acknowledgement. The role check shows which functions the MDR and ISO require.'],
+    ['GDPR register', 'Record of processing per system, with supplier details taken from the supplier register.']
+  ];
+  const plans = [
+    { n: 'Start', f: 'For the company building its first QMS or leaving Word and SharePoint.', p: '2,400', u: 25, prod: '2 MDR devices', ai: 'AI support for day-to-day work' },
+    { n: 'Team', f: 'For the company with several products, in-house development and regular releases.', p: '6,900', u: 100, prod: '10 MDR devices', ai: 'Extended AI support', hl: true },
+    { n: 'Scale', f: 'For companies growing across several teams, product lines and markets.', p: '12,200', u: 300, prod: 'Unlimited products', ai: 'Extended AI support' },
+    { n: 'Enterprise', f: 'For groups and companies with special requirements for hosting, contracts or AI.', p: '', u: 0, prod: 'Dedicated server or your own AI key', ai: 'Contract and SLA as needed' }
+  ];
+  document.getElementById('plans').innerHTML = plans.map(x => `<div class="plan${x.hl ? ' hl' : ''}">
+    ${x.hl ? '<span class="pop">Most popular</span>' : ''}<h3>${x.n}</h3><p class="for">${x.f}</p>
+    <p class="price">${x.p ? 'SEK ' + x.p + ' <small>/ month</small>' : 'Quote'}</p>
+    <ul><li><b>${x.u ? 'Up to ' + x.u : 'More than 300'}</b> people in the organisation</li><li>All features and modules</li><li>${x.prod}</li><li>${x.ai}</li></ul>
+    ${x.p ? '<a class="btn" href="https://app.keystoneqms.se/signup?plan=' + x.n.toLowerCase() + '">Start free trial</a>' : '<a class="btn ghost" href="#kontakt">Contact us</a>'}
+  </div>`).join('');
+
+  document.getElementById('mods').innerHTML = mods.map(([t, d]) => `<div class="mod"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  const base = [['MDR', '(EU) 2017/745'], ['ISO 13485', 'quality management'], ['ISO 14971', 'risk management'], ['IEC 62304', 'software'], ['ISO 9001', 'quality management']];
+  const opt = [['IEC 62366-1', 'usability'], ['IEC 82304-1', 'health software'], ['IEC 81001-5-1', 'cybersecurity'], ['ISO/IEC 27001', 'information security']];
+  const chip = (cls) => ([n, d]) => `<span class="chip ${cls}"><b>${n}</b> · ${d}</span>`;
+
+  // Kontaktformuläret skickas till KeystoneQMS, som vidarebefordrar det. Ingen e-postadress finns på sidan.
+  const cf = document.getElementById('cf');
+  if (cf) {
+    const t0 = Date.now();
+    cf.addEventListener('submit', async e => {
+      e.preventDefault();
+      const msg = document.getElementById('cfmsg'), go = document.getElementById('cfgo');
+      const body = Object.fromEntries(new FormData(cf).entries());
+      if (!body.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email.trim()) || body.message.trim().length < 5) { msg.className = 'msg err'; msg.textContent = 'Please fill in your name, a valid email address and a message.'; return; }
+      Object.assign(body, { t: t0, lang: 'en', page: location.pathname });
+      msg.className = 'msg'; msg.textContent = ''; go.disabled = true; go.textContent = 'Sending…';
+      try {
+        const r = await fetch('https://app.keystoneqms.se/contact/api', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || 'Something went wrong. Please try again.');
+        cf.innerHTML = '<div class="done"><h3>Thank you for your message!</h3><p>We will get back to you as soon as we can, usually within one working day.</p></div>';
+      } catch (x) { msg.className = 'msg err'; msg.textContent = x.message && x.message !== 'Failed to fetch' ? x.message : 'The message could not be sent. Please try again shortly.'; go.disabled = false; go.textContent = 'Send'; }
+    });
+  }
+  document.getElementById('base').innerHTML = base.map(chip('base')).join('');
+  document.getElementById('opt').innerHTML = opt.map(chip('')).join('');
+}
+</script>
+</body>
+</html>
