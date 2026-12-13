@@ -10,18 +10,18 @@
 <link rel="alternate" hreflang="en" href="https://keystoneqms.com/about.html">
 <link rel="alternate" hreflang="x-default" href="https://keystoneqms.com/about.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
 <style>
 /* VOICE: personlig, rak, erfaren – grundaren berättar
    IDEA: revisionsprotokollet – fynd, orsak, åtgärd; berättelsen läses som en avvikelse som till slut stängs
    PICTURE: valvet med slutstenen – det som håller ihop allt
-   COLOUR and TYPE: samma som huvudsidan: vitt, bläck, karmin, preussiskt blått; Literata + Inter
+   COLOUR and TYPE: samma som huvudsidan: vitt, bläck, karmin, preussiskt blått; Geist + Inter
    LAYOUT: berättelse i en smal spalt, principer och lärdomar som band */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--bg2:light-dark(#f4f6f9,#161a22);--ink:light-dark(#10131a,#e8ebf0);--mut:light-dark(#4a5263,#a3abba);--line:light-dark(#dde2ea,#2a303c);--blue:light-dark(#0b4f8a,#6fa8dc);--red:light-dark(#c1121f,#ff6b6b);--card:light-dark(#ffffff,#1b2029)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Geist,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Geist,Inter,system-ui,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
 h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:19px;line-height:1.25}
 p{margin:0}a{color:var(--blue)}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
@@ -30,6 +30,8 @@ p{margin:0}a{color:var(--blue)}
 .btn.ghost{background:transparent;color:var(--blue)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0e1217;--bg2:#131920;--ink:#e8edf3;--mut:#9aa6b4;--line:#253040;--blue:#8ab4f8;--red:#ff6b5a;--card:#171e27}
+h1,h2,h3{letter-spacing:-.02em}.btn{color:#0b1220;border-radius:10px}.btn:hover{background:#a8c7fa;border-color:#a8c7fa}.btn.ghost{color:var(--blue)}.mono{color:#0b1220}
 </style>
 </head>
 <body>
@@ -37,7 +39,7 @@ p{margin:0}a{color:var(--blue)}
 <style>
 .nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav .in{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);max-width:none}
-.logo{display:flex;align-items:center;gap:10px;font-family:Literata,serif;font-weight:600;font-size:20px;color:var(--ink);text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;font-family:Geist,Inter,system-ui,sans-serif;font-weight:600;font-size:20px;color:var(--ink);text-decoration:none}
 .links{display:flex;gap:22px;margin-inline-start:auto;flex-wrap:wrap}
 .links a{color:var(--mut);text-decoration:none;font-size:15px}.links a:hover,.links a[aria-current]{color:var(--ink)}
 .nav .btn{min-height:40px;padding:0 16px;font-size:15px}
@@ -94,12 +96,12 @@ p{margin:0}a{color:var(--blue)}
 .story{background:var(--bg2)}
 .cols{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,5vw,72px)}
 .sig{position:sticky;top:96px;align-self:start}
-.mono{width:96px;height:96px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:Literata,serif;font-size:36px;font-weight:600}
+.mono{width:96px;height:96px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:Geist,Inter,system-ui,sans-serif;font-size:36px;font-weight:600}
 .sig b{display:block;margin-top:14px;font-size:18px}.sig span{color:var(--mut);font-size:15px}
 .text{max-width:66ch}
 .text p{margin-bottom:18px;font-size:17.5px}
 .text h3{margin:34px 0 10px;font-size:22px}
-.pull{font-family:Literata,serif;font-size:clamp(22px,2.4vw,28px);line-height:1.3;border-left:4px solid var(--red);padding:4px 0 4px 20px;margin:30px 0}
+.pull{font-family:Geist,Inter,system-ui,sans-serif;font-size:clamp(22px,2.4vw,28px);line-height:1.3;border-left:4px solid var(--red);padding:4px 0 4px 20px;margin:30px 0}
 @media(max-width:780px){.cols{grid-template-columns:minmax(0,1fr)}.sig{position:static;display:flex;gap:16px;align-items:center}.sig b{margin-top:0}}
 </style>
 <section class="band story"><div class="in cols">
@@ -144,7 +146,7 @@ p{margin:0}a{color:var(--blue)}
 .learn h2{color:#fff}.learn .lead{color:#b9c8da}
 .ls{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
 .ls li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
-.ls i{font-style:normal;width:40px;height:40px;border-radius:50%;border:2px solid #6fa8dc;color:#6fa8dc;display:grid;place-items:center;font-family:Literata,serif;font-weight:600}
+.ls i{font-style:normal;width:40px;height:40px;border-radius:50%;border:2px solid #6fa8dc;color:#6fa8dc;display:grid;place-items:center;font-family:Geist,Inter,system-ui,sans-serif;font-weight:600}
 .ls b{display:block;color:#fff;font-size:17px;margin-bottom:4px}.ls span{color:#b9c8da;font-size:15.5px}
 @media(max-width:780px){.ls{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -174,7 +176,7 @@ p{margin:0}a{color:var(--blue)}
   <dl class="facts">
     <dt>Company</dt><dd>CRN Norden AB</dd>
     <dt>Owner</dt><dd>Stone Valley Group AB</dd>
-    <dt>Hosting</dt><dd>Servers and backups in Sweden</dd>
+    <dt>Hosting</dt><dd>Servers in Sweden</dd>
     <dt>Contact</dt><dd><a href="index.html#kontakt">Via the contact form</a></dd>
   </dl>
 </div></section>
