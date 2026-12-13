@@ -37,26 +37,19 @@ h1,h2,h3{letter-spacing:-.02em}.btn{color:#0b1220;border-radius:10px}.btn:hover{
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav .in{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);max-width:none}
-.logo{display:flex;align-items:center;gap:10px;font-family:Geist,Inter,system-ui,sans-serif;font-weight:600;font-size:20px;color:var(--ink);text-decoration:none}
-.links{display:flex;gap:22px;margin-inline-start:auto;flex-wrap:wrap}
-.links a{color:var(--mut);text-decoration:none;font-size:15px}.links a:hover,.links a[aria-current]{color:var(--ink)}
-.nav .btn{min-height:40px;padding:0 16px;font-size:15px}
-.lang{color:var(--mut);text-decoration:none;font-size:15px;border:1px solid var(--line);border-radius:6px;padding:5px 10px}.lang:hover{color:var(--ink)}
-@media(max-width:860px){.links{display:none}.lang{margin-inline-start:auto}}
+/* Menyn: samma som på startsidan */
+.nav{position:sticky;top:0;z-index:20;background:rgba(14,18,23,.85);backdrop-filter:blur(10px);border-bottom:1px solid #253040}
+.nav .wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+.navin{display:flex;align-items:center;gap:22px;min-height:66px}
+.nav .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;color:#e8edf3;letter-spacing:-.025em}
+.nav .links{display:flex;gap:22px;margin-left:auto}
+.nav .links a{text-decoration:none;font-size:15px;color:#9aa6b4;white-space:nowrap}.nav .links a:hover,.nav .links a[aria-current]{color:#fff}
+.nav .lang{font-size:14px;text-decoration:none;color:#9aa6b4;border:0;padding:0}.nav .lang:hover{color:#fff}
+.nav .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;font-weight:600;text-decoration:none;border:2px solid transparent;font-size:15px;background:#8ab4f8;color:#0b1220;border-radius:10px}.nav .btn:hover{background:#a8c7fa}
+@media(max-width:1000px){.nav .links{display:none}.nav .lang{margin-left:auto}}
+@media(max-width:560px){.nav .lang{display:none}.nav .btn{padding:0 14px}}
 </style>
-<header class="nav"><div class="in">
-  <a class="logo" href="index.html" aria-label="KeystoneQMS, home">
-    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 26V14a11 11 0 0 1 22 0v12h-6V14a5 5 0 0 0-10 0v12z" fill="var(--blue)"/><path d="M11.2 3.4h5.6l-1 6.2h-3.6z" fill="var(--red)"/></svg>
-    KeystoneQMS
-  </a>
-  <nav class="links" aria-label="Main menu">
-    <a href="index.html#ai">AI</a><a href="index.html#funktioner">Features</a><a href="index.html#priser">Pricing</a><a href="about.html" aria-current="page">About</a>
-  </nav>
-  <a class="lang" href="https://keystoneqms.se/om-oss.html" hreflang="sv" lang="sv" title="Läs på svenska">Svenska</a>
-  <a class="btn" href="https://app.keystoneqms.se/signup?plan=team">Try it free</a>
-</div></header>
+<header class="nav"><div class="wrap navin"><a class="logo" href="index.html" aria-label="KeystoneQMS, home"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 26V14a11 11 0 0 1 22 0v12h-6V14a5 5 0 0 0-10 0v12z" fill="#8ab4f8"/><path d="M11.2 3.4h5.6l-1 6.2h-3.6z" fill="#ff6b5a"/></svg><span>KeystoneQMS</span></a><nav class="links" aria-label="Main menu"><a href="index.html#ai">AI</a><a href="index.html#utbildning">Training</a><a href="index.html#funktioner">Features</a><a href="index.html#releaser">Releases</a><a href="index.html#priser">Pricing</a><a href="about.html" aria-current="page">About</a></nav><a class="lang" href="https://keystoneqms.se/om-oss.html" hreflang="sv" lang="sv" title="Läs på svenska">Svenska</a><a class="btn" href="https://app.keystoneqms.se/signup?plan=team">Try it free</a></div></header>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
